@@ -1,0 +1,27 @@
+{
+  "active_manifest": "urn:c2pa:synthetic-test-3",
+  "manifests": {
+    "urn:c2pa:synthetic-test-3": {
+      "claim_generator": "Some_Test_Tool/0.1",
+      "format": "image/png",
+      "assertions": {
+        "c2pa.actions": {
+          "actions": [{ "action": "c2pa.created" }]
+        }
+      },
+      "signature_info": { "alg": "Es256", "common_name": "Test Signer", "time": "2023-01-01T00:00:00Z" }
+    }
+  },
+  "validation_results": {
+    "activeManifest": {
+      "success": [
+        { "code": "claimSignature.validated", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-test-3/c2pa.signature" },
+        { "code": "assertion.dataHash.match", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-test-3/c2pa.assertions/c2pa.hash.data" }
+      ],
+      "informational": [],
+      "failure": [
+        { "code": "signingCredential.untrusted", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-test-3/c2pa.signature" }
+      ]
+    }
+  }
+}

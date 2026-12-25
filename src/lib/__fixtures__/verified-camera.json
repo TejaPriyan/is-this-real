@@ -1,0 +1,47 @@
+{
+  "active_manifest": "urn:c2pa:synthetic-camera-1",
+  "manifests": {
+    "urn:c2pa:synthetic-camera-1": {
+      "claim_generator": "ExampleCam/1.2 c2pa-rs/0.40",
+      "claim_generator_info": [{ "name": "ExampleCam Firmware", "version": "1.2" }],
+      "title": "IMG_0001.JPG",
+      "format": "image/jpeg",
+      "instance_id": "xmp:iid:synthetic-1",
+      "assertions": [
+        {
+          "label": "c2pa.actions.v2",
+          "data": {
+            "actions": [
+              {
+                "action": "c2pa.created",
+                "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture",
+                "softwareAgent": { "name": "ExampleCam Firmware", "version": "1.2" },
+                "when": "2024-05-01T11:59:58Z"
+              }
+            ]
+          }
+        },
+        { "label": "stds.exif", "data": { "tiff:Make": "ExampleCam", "tiff:Model": "EC-100" } }
+      ],
+      "signature_info": {
+        "alg": "Es256",
+        "issuer": "ExampleCam Inc.",
+        "common_name": "ExampleCam Signing Key",
+        "cert_serial_number": "1234567890",
+        "time": "2024-05-01T12:00:00Z"
+      }
+    }
+  },
+  "validation_state": "Trusted",
+  "validation_results": {
+    "activeManifest": {
+      "success": [
+        { "code": "claimSignature.validated", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-camera-1/c2pa.signature" },
+        { "code": "signingCredential.trusted", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-camera-1/c2pa.signature" },
+        { "code": "assertion.dataHash.match", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-camera-1/c2pa.assertions/c2pa.hash.data" }
+      ],
+      "informational": [{ "code": "signingCredential.ocsp.skipped", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-camera-1/c2pa.signature" }],
+      "failure": []
+    }
+  }
+}

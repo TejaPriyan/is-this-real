@@ -1,0 +1,40 @@
+{
+  "active_manifest": "urn:c2pa:synthetic-camera-1",
+  "manifests": {
+    "urn:c2pa:synthetic-camera-1": {
+      "claim_generator_info": [{ "name": "ExampleCam Firmware", "version": "1.2" }],
+      "format": "image/jpeg",
+      "assertions": [
+        {
+          "label": "c2pa.actions.v2",
+          "data": {
+            "actions": [
+              {
+                "action": "c2pa.created",
+                "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+              }
+            ]
+          }
+        }
+      ],
+      "signature_info": { "alg": "Es256", "issuer": "ExampleCam Inc.", "time": "2024-05-01T12:00:00Z" }
+    }
+  },
+  "validation_state": "Invalid",
+  "validation_results": {
+    "activeManifest": {
+      "success": [
+        { "code": "claimSignature.validated", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-camera-1/c2pa.signature" },
+        { "code": "signingCredential.trusted", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-camera-1/c2pa.signature" }
+      ],
+      "informational": [],
+      "failure": [
+        {
+          "code": "assertion.dataHash.mismatch",
+          "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-camera-1/c2pa.assertions/c2pa.hash.data",
+          "explanation": "data hash does not match"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "samples": [
+    {
+      "id": "unsigned-gradient",
+      "label": "Unsigned image",
+      "file": "unsigned-gradient.png",
+      "description": "Generated unsigned image with no Content Credentials."
+    },
+    {
+      "id": "CA",
+      "label": "Signed image with edits",
+      "file": "CA.jpg",
+      "description": "Official C2PA fixture with actions and digital signature."
+    },
+    {
+      "id": "CACA",
+      "label": "Composite with ingredients",
+      "file": "CACA.jpg",
+      "description": "Official C2PA fixture with parent ingredients and multi-step history."
+    },
+    {
+      "id": "sample1",
+      "label": "Signed WebP image",
+      "file": "sample1.webp",
+      "description": "Official C2PA fixture in modern WebP format."
+    }
+  ]
+}

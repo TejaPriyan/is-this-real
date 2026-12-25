@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-canvas: 246 243 236;
+  --c-surface: 255 253 249;
+  --c-sunken: 238 234 225;
+  --c-ink: 20 24 36;
+  --c-muted: 92 97 110;
+  --c-line: 217 211 198;
+  --c-accent: 58 63 168;
+  --c-accent-fg: 255 255 255;
+  --c-ok: 22 101 52;
+  --c-ok-soft: 220 240 226;
+  --c-warn: 146 64 14;
+  --c-warn-soft: 253 236 200;
+  --c-neutral: 63 70 84;
+  --c-neutral-soft: 228 229 233;
+  color-scheme: light;
+}
+
+.dark {
+  --c-canvas: 15 17 24;
+  --c-surface: 22 25 35;
+  --c-sunken: 11 13 19;
+  --c-ink: 238 236 230;
+  --c-muted: 160 165 178;
+  --c-line: 42 46 60;
+  --c-accent: 140 150 255;
+  --c-accent-fg: 15 17 24;
+  --c-ok: 110 220 150;
+  --c-ok-soft: 18 52 34;
+  --c-warn: 252 196 90;
+  --c-warn-soft: 58 42 12;
+  --c-neutral: 190 195 208;
+  --c-neutral-soft: 36 40 52;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    background-image: radial-gradient(60rem 28rem at 8% -8%, rgb(var(--c-accent) / 0.1), transparent);
+    background-repeat: no-repeat;
+    min-height: 100vh;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: rgb(var(--c-accent) / 0.25);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-accent text-accent-fg hover:opacity-90 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply border border-line bg-surface text-ink hover:bg-sunken active:scale-[0.98];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-sunken;
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(var(--c-surface) / 0.7), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

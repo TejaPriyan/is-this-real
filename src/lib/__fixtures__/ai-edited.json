@@ -1,0 +1,57 @@
+{
+  "active_manifest": "urn:c2pa:synthetic-edit-2",
+  "manifests": {
+    "urn:c2pa:synthetic-edit-2": {
+      "claim_generator_info": [{ "name": "Example Editor", "version": "9.0" }],
+      "title": "poster-final.png",
+      "format": "image/png",
+      "assertions": [
+        {
+          "label": "c2pa.actions",
+          "data": {
+            "actions": [
+              { "action": "c2pa.opened", "parameters": { "description": "Opened the generated image" } },
+              { "action": "c2pa.cropped", "description": "Cropped to 4:5", "when": "2024-06-02T10:00:00Z" },
+              { "action": "c2pa.filtered", "softwareAgent": "Example Editor 9.0", "when": "2024-06-02T10:01:00Z" },
+              { "action": "adobe.customThing_v2" }
+            ]
+          }
+        }
+      ],
+      "ingredients": [
+        {
+          "title": "generated-base.png",
+          "format": "image/png",
+          "relationship": "parentOf",
+          "instance_id": "xmp:iid:parent-1",
+          "active_manifest": "urn:c2pa:synthetic-gen-1",
+          "thumbnail": { "format": "image/jpeg", "identifier": "self#jumbf=c2pa.assertions/c2pa.thumbnail.ingredient.jpeg" }
+        }
+      ],
+      "signature_info": { "alg": "Ps256", "issuer": "Example Software Ltd", "time": "2024-06-02T10:02:00Z" }
+    },
+    "urn:c2pa:synthetic-gen-1": {
+      "claim_generator_info": [{ "name": "Example Gen", "version": "2" }],
+      "assertions": [
+        {
+          "label": "c2pa.actions.v2",
+          "data": {
+            "actions": [{ "action": "c2pa.created" }],
+            "templates": [
+              {
+                "action": "c2pa.created",
+                "digitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+              }
+            ]
+          }
+        }
+      ],
+      "signature_info": { "alg": "Es256", "issuer": "Example Gen Inc.", "time": "2024-06-02T09:00:00Z" }
+    }
+  },
+  "validation_status": [
+    { "code": "claimSignature.validated", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-edit-2/c2pa.signature" },
+    { "code": "signingCredential.trusted", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-edit-2/c2pa.signature" },
+    { "code": "assertion.dataHash.match", "url": "self#jumbf=/c2pa/urn:c2pa:synthetic-edit-2/c2pa.assertions/c2pa.hash.data" }
+  ]
+}

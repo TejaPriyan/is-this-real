@@ -1,0 +1,15 @@
+# Is This Real? — Client-Side C2PA Content Credentials Checker
+
+> A 100% browser-local image provenance verifier built with React, TypeScript, Tailwind CSS, and `@contentauth/c2pa-web` WebAssembly. No image bytes ever leave the user's device.
+
+- Live URL: https://is-this-real-c2pa.vercel.app/
+- Repository: https://github.com/TejaPriyan/is-this-real
+- Author: Teja Priyan (https://github.com/TejaPriyan)
+
+## Core Capabilities
+- **Cryptographic Verification**: Validates C2PA JUMBF manifests and X.509 signing chains locally against the public C2PA Trust List.
+- **Privacy First**: Runs inside WebAssembly & Web Workers with `remoteManifestFetch: false` and `ocspFetch: false` enforced on every initialization path.
+- **Magic-Byte Format Detection**: Sniffs actual file headers for JPEG, PNG, WebP, AVIF, HEIC, HEIF, TIFF, DNG, GIF, and SVG without trusting file extensions.
+- **Generative AI & Edit Timeline**: Extracts IPTC digital source types (`trainedAlgorithmicMedia`, `compositeWithTrainedAlgorithmicMedia`), edit action histories, claim generators, camera hardware, and parent ingredient thumbnails.
+- **Tamper Detection Simulator**: Safely flips one pixel/scan byte in JPEG, PNG, or WebP files while keeping the manifest intact to demonstrate cryptographic tamper detection.
+- **Reproducible Provenance Reports**: Exports structured JSON audit reports containing the file's SHA-256 hash, verdict, signer details, and raw C2PA manifest store.

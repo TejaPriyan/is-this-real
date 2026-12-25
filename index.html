@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Is This Real? · Client-Side C2PA Content Credentials Checker</title>
+    <meta
+      name="description"
+      content="Verify an image's C2PA Content Credentials locally in your browser: check cryptographic signatures, camera origin, generative AI disclosures, edit history, and byte-level tamper detection. Zero server uploads."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#3a3fa8" />
+    <link rel="canonical" href="https://is-this-real-c2pa.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://is-this-real-c2pa.vercel.app/" />
+    <meta property="og:site_name" content="Is This Real?" />
+    <meta property="og:title" content="Is This Real? · Client-Side C2PA Content Credentials Checker" />
+    <meta
+      property="og:description"
+      content="Inspect digital signatures, camera origin, generative AI flags, and edit history in your browser via WebAssembly. Nothing is uploaded."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Is This Real? · C2PA Content Credentials Provenance Checker" />
+    <meta
+      name="twitter:description"
+      content="100% browser-local C2PA image provenance verifier with cryptographic trust list checks, AI disclosure detection, and 1-byte tamper simulator."
+    />
+
+    <!-- Structured Data (SEO + GEO + AEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Is This Real?",
+            "alternateName": "C2PA Content Credentials Provenance Checker",
+            "url": "https://is-this-real-c2pa.vercel.app/",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Web Browser",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "100% client-side C2PA Content Credentials image provenance verifier powered by WebAssembly. Inspect cryptographic signatures, AI generation flags, edit timelines, ingredients, and run live 1-byte tamper simulations without uploading files.",
+            "author": {
+              "@type": "Person",
+              "name": "Teja Priyan",
+              "url": "https://github.com/TejaPriyan"
+            },
+            "featureList": [
+              "100% client-side WebAssembly C2PA verification",
+              "Public C2PA Trust List certificate validation",
+              "Generative AI creation and edit disclosure detection",
+              "Interactive 1-byte JPEG, PNG, and WebP tamper simulator",
+              "Full JSON provenance report export with SHA-256 digest"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are my photos uploaded to any server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every byte is verified locally inside your browser using WebAssembly (@contentauth/c2pa-web). Remote manifest fetching and OCSP calls are explicitly disabled."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are Content Credentials (C2PA)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Content Credentials are cryptographically signed JUMBF metadata manifests defined by the Coalition for Content Provenance and Authenticity (C2PA) that record camera origin, edits, and generative AI involvement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can this tool detect AI-generated images without C2PA metadata?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. It verifies cryptographic C2PA provenance rather than guessing with statistical AI detectors. If an image lacks Content Credentials, it reports that no provenance data was found."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the Tamper Detection Simulator do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It flips a single byte inside the image bitstream of a signed JPEG, PNG, or WebP while leaving the manifest untouched, letting you watch C2PA cryptographic hash validation catch the modification."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      // Apply theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var s = localStorage.getItem('itr-theme');
+          var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p>Is This Real? verifies C2PA Content Credentials locally in your browser using WebAssembly. Please enable JavaScript to inspect images.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

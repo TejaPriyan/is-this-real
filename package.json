@@ -1,0 +1,36 @@
+{
+  "name": "is-this-real",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Client-side Content Credentials (C2PA) provenance checker. Nothing is uploaded.",
+  "scripts": {
+    "generate:samples": "node scripts/generate-samples.mjs",
+    "predev": "npm run generate:samples",
+    "dev": "vite",
+    "prebuild": "npm run generate:samples",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@contentauth/c2pa-web": "^0.17.5",
+    "@fontsource-variable/fraunces": "^5.0.0",
+    "@fontsource-variable/manrope": "^5.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.6.2",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
+  }
+}
